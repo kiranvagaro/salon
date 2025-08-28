@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sai Shardhaa Salon - Book Your Appointment</title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {margin:0;padding:0;box-sizing:border-box;}
+    body {font-family:'Poppins',sans-serif;background:linear-gradient(135deg,#f7b42c,#fc575e);color:#222;line-height:1.6;}
+
+    .container {max-width:480px;margin:0 auto;padding:20px;min-height:100vh;}
+    .header {text-align:center;padding:30px 0 20px 0;margin-bottom:25px;}
+    .salon-logo {width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,#EFA84C,#ffcf6c);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:bold;margin:0 auto 20px auto;border:4px solid rgba(255,255,255,0.3);box-shadow:0 10px 30px rgba(0,0,0,0.3);}
+    .salon-name {font-size:32px;font-weight:bold;margin-bottom:8px;background:linear-gradient(45deg,#fff6db,#ffffff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .owner-name {font-size:16px;opacity:0.9;margin-bottom:15px;}
+    .tagline {font-size:14px;opacity:0.8;font-style:italic;}
+
+    .section {background:linear-gradient(135deg,#ffffff10,#ffffff05);backdrop-filter:blur(10px);border-radius:15px;padding:25px;margin-bottom:20px;border:1px solid rgba(255,255,255,0.2);transition:all 0.3s ease;color:#fff;}
+    .section:hover {background:linear-gradient(135deg,#ffffff20,#ffffff15);}
+    .section-title {font-size:18px;font-weight:bold;margin-bottom:15px;display:flex;align-items:center;gap:10px;color:#fc575e;}
+
+    .booking-btn {background:linear-gradient(135deg,#EFA84C,#ffcf6c);color:white;padding:20px 25px;border:none;border-radius:50px;font-size:18px;font-weight:bold;cursor:pointer;transition:all 0.3s ease;box-shadow:0 8px 25px rgba(0,0,0,0.3);display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-bottom:15px;}
+    .booking-btn:hover {transform:translateY(-3px);box-shadow:0 12px 35px rgba(0,0,0,0.4);}
+
+    .social-links {display:flex;justify-content:center;gap:15px;margin-top:20px;}
+    .social-link {width:50px;height:50px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;text-decoration:none;color:white;font-size:22px;transition:all 0.3s ease;border:1px solid rgba(255,255,255,0.3);}
+    .social-link:hover {background:rgba(255,255,255,0.3);transform:scale(1.1);}
+    .portfolio-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;}
+    .portfolio-grid img {width:100%;border-radius:10px;box-shadow:0 5px 15px rgba(0,0,0,0.3);}
+
+    .notification {position:fixed;top:20px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.9);color:white;padding:15px 25px;border-radius:25px;font-size:14px;z-index:3000;max-width:90%;text-align:center;box-shadow:0 5px 15px rgba(0,0,0,0.3);opacity:0;transition:all 0.3s ease;}
+    .notification.show {opacity:1;}
+
+    /* Hero Slider */
+    .hero-slider {display:flex;gap:15px;overflow:hidden;animation:scrollSlider 30s linear infinite;}
+    .slide {min-width:200px;background:white;color:#333;padding:20px;border-radius:15px;text-align:center;box-shadow:0 5px 15px rgba(0,0,0,0.2);}
+    @keyframes scrollSlider {
+      0% {transform:translateX(0);}
+      100% {transform:translateX(-50%);}
+    }
+
+    /* Booking Modal (bottom sheet style) */
+    #bookingModal {display:none;position:fixed;bottom:0;left:0;width:100%;background:rgba(0,0,0,0.8);z-index:5000;animation:slideUp 0.4s ease;}
+    @keyframes slideUp {
+      from {transform:translateY(100%);}
+      to {transform:translateY(0);}
+    }
+    #bookingModal .modal-content {
+      background:#fff;color:#333;padding:30px;border-radius:20px 20px 0 0;max-width:500px;margin:0 auto;
+    }
+    #bookingForm input,#bookingForm select {
+      width:100%;padding:12px;margin:10px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;
+    }
+    #bookingForm button {
+      padding:12px 20px;margin:10px 5px;border:none;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer;transition:0.3s;
+    }
+    #bookingForm button[type="button"]:first-of-type {background:linear-gradient(135deg,#f7b42c,#fc575e);color:white;}
+    #bookingForm button:hover {opacity:0.9;}
+
+    /* Desktop Layout */
+    @media (min-width: 768px) {
+      body {display:flex;flex-direction:column;align-items:center;}
+      .container {max-width:1200px;width:100%;padding:40px;}
+      .header {text-align:center;margin-bottom:30px;}
+      .content-sections {display:grid;grid-template-columns:2fr 1fr;gap:20px;}
+      .footer {margin-top:40px;padding:20px;text-align:center;background:#222;color:#fff;border-radius:10px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="salon-logo">SS</div>
+      <div class="salon-name">Sai Shardhaa</div>
+      <div class="owner-name">Owner: Bhavesh Hire</div>
+      <div class="tagline">Premium Men's Salon & Grooming</div>
+    </div>
+
+    <!-- Hero Slider -->
+    <div class="hero-slider">
+      <div class="slide"><h2>Hair Cut</h2><p>₹200 - ₹500</p></div>
+      <div class="slide"><h2>Beard Trim</h2><p>₹150 - ₹300</p></div>
+      <div class="slide"><h2>Facial</h2><p>₹500 - ₹1000</p></div>
+    </div>
+
+    <!-- Google Map Section -->
+    <div class="section">
+      <div class="section-title"><i class="fa-solid fa-map-location-dot"></i> Find Us</div>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3683.394210!2d72.8374262!3d21.1514489!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be051d9ad74e513%3A0xddcb3a5530fb2bac!2sSai%20Shardhaa%20Salon!5e0!3m2!1sen!2sin!4v1700000000000" width="100%" height="250" style="border:0;border-radius:15px;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+
+    <!-- Pricing Section -->
+    <div class="section">
+      <div class="section-title"><i class="fa-solid fa-tags"></i> Pricing</div>
+      <ul>
+        <li>Hair Cut: ₹200 - ₹500</li>
+        <li>Beard Trim: ₹150 - ₹300</li>
+        <li>Hair Wash: ₹100 - ₹200</li>
+        <li>Facial: ₹500 - ₹1000</li>
+        <li>Head Massage: ₹300 - ₹600</li>
+        <li>Hair Styling: ₹300 - ₹800</li>
+      </ul>
+    </div>
+
+    <!-- Inventory Section -->
+    <div class="section">
+      <div class="section-title"><i class="fa-solid fa-box"></i> Products</div>
+      <ul>
+        <li>Shampoo (250ml) - ₹350</li>
+        <li>Hair Wax - ₹250</li>
+        <li>Beard Oil - ₹400</li>
+      </ul>
+    </div>
+
+    <!-- Portfolio Section -->
+    <div class="section">
+      <div class="section-title"><i class="fa-solid fa-image"></i> Portfolio</div>
+      <div class="portfolio-grid">
+        <img src="unnamed.jpg" alt="Portfolio">
+        <img src="unnamed (1).jpg" alt="Portfolio">
+        <img src="unnamed (2).jpg" alt="Portfolio">
+        <img src="unnamed.webp" alt="Portfolio">
+      </div>
+    </div>
+
+    <!-- Book Appointment Button -->
+    <div class="section">
+      <button class="booking-btn" onclick="openBookingModal()">
+        <i class="fa-solid fa-calendar-check"></i> Book Appointment Now
+      </button>
+
+      <!-- Social Media Links -->
+      <div class="section-title" style="text-align:center;margin-top:20px;display:flex;align-items:center;justify-content:center;gap:8px;">🌐 Follow Us</div>
+      <div class="social-links">
+        <a href="https://wa.me/919875067199" target="_blank" class="social-link" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="https://instagram.com/saishardhaa" target="_blank" class="social-link" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://facebook.com/saishardhaa" target="_blank" class="social-link" title="Facebook"><i class="fa-brands fa-facebook"></i></a>
+        <a href="tel:+919875067199" class="social-link" title="Call Us"><i class="fa-solid fa-phone"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p><strong>Sai Shardhaa Salon</strong></p>
+    <p>Address: 34/35, Bamroli Althan Expy, Surat, Gujarat 394221</p>
+    <p>Phone: <a href="tel:+919875067199" style="color:#f7b42c;">+91 98750 67199</a></p>
+    <div style="margin-top:10px;">
+      <a href="https://wa.me/919875067199" target="_blank" style="margin:0 10px;color:#fff;">WhatsApp</a>
+      <a href="https://instagram.com/saishardhaa" target="_blank" style="margin:0 10px;color:#fff;">Instagram</a>
+      <a href="https://facebook.com/saishardhaa" target="_blank" style="margin:0 10px;color:#fff;">Facebook</a>
+    </div>
+  </div>
+
+  <!-- Booking Modal -->
+  <div id="bookingModal">
+    <div class="modal-content">
+      <h2>Book Your Appointment</h2>
+      <form id="bookingForm">
+        <input type="text" id="customerName" placeholder="Full Name" required>
+        <input type="tel" id="customerPhone" placeholder="Phone Number" required>
+        <input type="date" id="appointmentDate" required>
+        <select id="appointmentTime" required>
+          <option value="">Select Time</option>
+          <option value="09:00">9:00 AM</option>
+          <option value="09:30">9:30 AM</option>
+          <option value="10:00">10:00 AM</option>
+        </select>
+        <button type="button" onclick="submitBooking()">Confirm Booking</button>
+        <button type="button" onclick="closeBookingModal()">Cancel</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const bookedSlots = {}; 
+    function openBookingModal(){document.getElementById('bookingModal').style.display='block';}
+    function closeBookingModal(){document.getElementById('bookingModal').style.display='none';}
+    function submitBooking(){
+      const date=document.getElementById('appointmentDate').value;
+      const time=document.getElementById('appointmentTime').value;
+      if(!date||!time){showNotification('Please select date and time!');return;}
+      if(bookedSlots[date+time]){showNotification('This time slot is already taken. Please choose another.');return;}
+      bookedSlots[date+time]=true;
+      showNotification('Booking Confirmed! ✅');
+      closeBookingModal();
+    }
+    function showNotification(msg){
+      const note=document.createElement('div');
+      note.className='notification';
+      note.textContent=msg;
+      document.body.appendChild(note);
+      setTimeout(()=>note.classList.add('show'),100);
+      setTimeout(()=>note.remove(),3000);
+    }
+  </script>
+</body>
+</html>
